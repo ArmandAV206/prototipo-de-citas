@@ -1,17 +1,13 @@
-// --- Simulación de Base de Datos en LocalStorage ---
 const STORAGE_KEYS = {
     USER: 'mediturno_user',
     APPOINTMENTS: 'mediturno_appointments'
 };
 
-// "Base de datos" de usuarios válidos (simulación)
 const VALID_USERS = ['paciente1', 'admin', 'maria_garcia'];
 
-// --- Estado de la Aplicación ---
 let currentUser = null;
 let appointments = [];
 
-// --- Elementos del DOM ---
 const loginSection = document.getElementById('login-section');
 const dashboardSection = document.getElementById('dashboard-section');
 const usernameInput = document.getElementById('username-input');
@@ -26,16 +22,14 @@ const appointmentError = document.getElementById('appointment-error');
 const appointmentList = document.getElementById('appointment-list-container');
 const noAppointmentsMsg = document.getElementById('no-appointments-msg');
 
-// --- Funciones de Utilidad (LocalStorage) ---
+
 
 function loadFromStorage() {
-    // Cargar usuario
     const storedUser = localStorage.getItem(STORAGE_KEYS.USER);
     if (storedUser) {
         currentUser = storedUser;
     }
 
-    // Cargar citas (si existen)
     const storedAppointments = localStorage.getItem(STORAGE_KEYS.APPOINTMENTS);
     if (storedAppointments) {
         try {
@@ -44,7 +38,7 @@ function loadFromStorage() {
             appointments = [];
         }
     } else {
-        // Datos de ejemplo para cuando no hay citas
+        
         appointments = [];
     }
 }
@@ -61,13 +55,13 @@ function saveUser(username) {
 function clearSession() {
     localStorage.removeItem(STORAGE_KEYS.USER);
     currentUser = null;
-    // Nota: No borramos las citas, solo la sesión.
+    
 }
 
-// --- Funciones de Renderizado ---
+
 
 function renderAppointments() {
-    // Limpiar lista actual
+   
     appointmentList.innerHTML = '';
 
     if (!appointments || appointments.length === 0) {
@@ -77,7 +71,7 @@ function renderAppointments() {
 
     noAppointmentsMsg.style.display = 'none';
 
-    // Ordenar citas por fecha (más próximas primero)
+    
     const sortedAppointments = [...appointments].sort((a, b) => new Date(a.date) - new Date(b.date));
 
     sortedAppointments.forEach((app, index) => {
@@ -92,7 +86,7 @@ function renderAppointments() {
         
         const dateSpan = document.createElement('span');
         dateSpan.className = 'appointment-date';
-        // Formatear fecha para mostrar (opcional)
+        
         const formattedDate = new Date(app.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
         dateSpan.textContent = formattedDate;
         
@@ -102,8 +96,8 @@ function renderAppointments() {
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'delete-btn';
         deleteBtn.textContent = '✕';
-        // Usar el índice original del array para eliminar, no el ordenado
-        deleteBtn.dataset.id = app.id; // Usaremos un ID único
+        
+        deleteBtn.dataset.id = app.id; 
         
         li.appendChild(infoDiv);
         li.appendChild(deleteBtn);
@@ -111,7 +105,7 @@ function renderAppointments() {
         appointmentList.appendChild(li);
     });
 
-    // Agregar event listeners a los botones de eliminar
+    
     document.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -123,13 +117,13 @@ function renderAppointments() {
 
 function renderUI() {
     if (currentUser) {
-        // Mostrar dashboard
+        
         loginSection.classList.add('hidden');
         dashboardSection.classList.remove('hidden');
         displayNameSpan.textContent = currentUser;
         renderAppointments();
     } else {
-        // Mostrar login
+        
         loginSection.classList.remove('hidden');
         dashboardSection.classList.add('hidden');
         usernameInput.value = 'paciente1'; // Valor por defecto
@@ -137,7 +131,7 @@ function renderUI() {
     }
 }
 
-// --- Funciones de Negocio (Lógica de Citas) ---
+
 
 function addAppointment(description, date) {
     if (!description || !date) {
@@ -145,9 +139,9 @@ function addAppointment(description, date) {
         return false;
     }
 
-    // Crear nueva cita con un ID único
+    
     const newAppointment = {
-        id: Date.now().toString(), // Simple ID basado en timestamp
+        id: Date.now().toString(), 
         description: description.trim(),
         date: date,
         createdBy: currentUser,
@@ -156,8 +150,8 @@ function addAppointment(description, date) {
 
     appointments.push(newAppointment);
     saveAppointments();
-    appointmentError.textContent = ''; // Limpiar error
-    // Limpiar formulario
+    appointmentError.textContent = ''; 
+    
     appointmentDesc.value = '';
     appointmentDate.value = '';
     renderAppointments();
@@ -170,9 +164,9 @@ function deleteAppointment(id) {
     renderAppointments();
 }
 
-// --- Event Listeners ---
 
-// Login
+
+
 loginBtn.addEventListener('click', () => {
     const username = usernameInput.value.trim().toLowerCase();
 
@@ -181,7 +175,7 @@ loginBtn.addEventListener('click', () => {
         return;
     }
 
-    // Simular autenticación: verificar si el usuario existe en nuestra "base de datos"
+    
     if (VALID_USERS.includes(username)) {
         saveUser(username);
         renderUI();
@@ -191,25 +185,25 @@ loginBtn.addEventListener('click', () => {
     }
 });
 
-// Permitir login con Enter
+
 usernameInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         loginBtn.click();
     }
 });
 
-// Logout
+
 logoutBtn.addEventListener('click', () => {
     clearSession();
     renderUI();
 });
 
-// Agregar cita
+
 addAppointmentBtn.addEventListener('click', () => {
     addAppointment(appointmentDesc.value, appointmentDate.value);
 });
 
-// Permitir agregar cita con Enter en el campo de descripción
+
 appointmentDesc.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         e.preventDefault();
@@ -217,14 +211,14 @@ appointmentDesc.addEventListener('keypress', (e) => {
     }
 });
 
-// --- Inicialización de la App ---
+
 function init() {
-    // Cargar datos desde localStorage
+    
     loadFromStorage();
     
-    // Si no hay citas, crear algunas de ejemplo (opcional)
+    
     if (appointments.length === 0) {
-        // Ejemplo: agregar una cita de muestra para hoy + 2 días
+        
         const today = new Date();
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 2);
@@ -236,18 +230,16 @@ function init() {
             { id: '2', description: 'Revisión de resultados', date: nextWeek.toISOString().split('T')[0], createdBy: 'paciente1' }
         ];
         
-        // Solo agregar ejemplos si no hay usuario o para demo, pero mejor mantenerlo simple
-        // Para este prototipo, no agregamos ejemplos automáticamente para no sobreescribir.
-        // appointments = exampleAppointments; // Descomentar si quieres datos de ejemplo siempre.
+        
     }
 
-    // Establecer fecha mínima en el input de fecha (hoy)
+    
     const today = new Date().toISOString().split('T')[0];
     appointmentDate.min = today;
 
-    // Renderizar la UI según el estado actual
+    
     renderUI();
 }
 
-// Iniciar la aplicación
+
 init();

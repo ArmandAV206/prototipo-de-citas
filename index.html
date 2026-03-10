@@ -13,7 +13,6 @@
             <p>Prototipo rápido de administrador de citas</p>
         </header>
 
-        <!-- Sección de Login (visible solo cuando NO hay sesión) -->
         <section id="login-section" class="card">
             <h2>Iniciar sesión (simulado)</h2>
             <p>Usuario: <strong>paciente1</strong> o <strong>admin</strong></p>
@@ -22,27 +21,23 @@
             <p id="login-error" class="error-message"></p>
         </section>
 
-        <!-- Sección de Dashboard (visible solo cuando HAY sesión) -->
         <section id="dashboard-section" class="card hidden">
             <div class="dashboard-header">
                 <h2>Bienvenido, <span id="display-name"></span></h2>
                 <button id="logout-btn" class="secondary-btn">Cerrar sesión</button>
             </div>
 
-            <!-- Formulario para nueva cita -->
             <div class="appointment-form">
                 <h3>Agendar nueva cita</h3>
                 <input type="text" id="appointment-desc" placeholder="Descripción (ej. Consulta general)" maxlength="50">
                 <input type="date" id="appointment-date">
-                <button id="add-appointment-btn">➕ Agregar</button>
+                <button id="add-appointment-btn">Agregar</button>
                 <p id="appointment-error" class="error-message"></p>
             </div>
 
-            <!-- Listado de citas -->
             <div class="appointment-list">
                 <h3>Mis próximas citas</h3>
                 <ul id="appointment-list-container">
-                    <!-- Las citas se cargarán aquí dinámicamente -->
                 </ul>
                 <p id="no-appointments-msg">No tienes citas agendadas.</p>
             </div>
